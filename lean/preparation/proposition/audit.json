@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The label zero gives the phase one, and the remaining two labels give the two conjugate nonreal cube roots.",
+      "clause": "trine-ensemble",
+      "conclusion": "These projectors have equally spaced Bloch vectors on the equator, giving the great-circle triangle asked for in the source.",
+      "definitions": "The two entries of the vector are one and the corresponding power of a primitive cube root of unity. The real factor of one half normalizes its conjugate outer product.",
+      "dependencies": "A single-qubit unitary that rotates the great circle acts on all tensor factors and conjugates the measurement as well. Trace scores are invariant under that change of representative.",
+      "hypotheses": "The construction uses the complex computational basis of a single qubit and the labels zero through two.",
+      "nonvacuity": "The root has unit modulus, so each vector has squared norm two and the resulting density matrix is positive semidefinite with trace one.",
+      "quantifiers": "The trine is one specified family with three labels and is fixed before the positive copy count and all competitor choices.",
+      "scope_and_credit": "The trine is the triangle of Section Five, subsection one and Figure Two in the six authors’ paper. The equatorial computational-basis coordinates specify the same ensemble up to a common unitary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One copy uses the original two-dimensional state. Zero copies are excluded by the explicit strict positivity premise.",
+      "clause": "positive-copies-and-tensor-space",
+      "conclusion": "For each positive count, the product formula represents the repeated state in the computational basis on the full joint space.",
+      "definitions": "The digit equivalence identifies each joint row and column with a string of qubit basis indices. Multiplying matrix entries across these indices gives the tensor power.",
+      "dependencies": "The finite basis equivalence changes the indexing of the tensor product. Each matrix entry still uses one row digit and one column digit from every tensor factor.",
+      "hypotheses": "Each copy carries the same matrix for the chosen label. Joint states and measurements act on the full complex tensor product.",
+      "nonvacuity": "There is at least one positive copy count, and each such count gives a nonempty joint basis of dimension two raised to that count.",
+      "quantifiers": "The universal quantifier ranges over every natural copy count subject to strict positivity, as requested by question three.",
+      "scope_and_credit": "Section Two and Figure One define the repeated-state experiment. Section Twelve, question three asks for all copy counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one pure states and the full-rank maximally mixed qubit state both meet the hypotheses.",
+      "clause": "competing-density-matrices",
+      "conclusion": "The competitor domain includes both pure and mixed qubit states, as in the general quantum optimization of Section Two.",
+      "definitions": "Each state is a complex matrix on the two-element qubit basis. Positive semidefiniteness and trace one are the density-matrix conditions.",
+      "dependencies": "Definition Two optimizes over general quantum states. The opening of page four introduces the separate restrictions for pure and real states.",
+      "hypotheses": "Each of the three matrices is positive semidefinite and has trace equal to one. No rank condition is imposed.",
+      "nonvacuity": "The trine itself is a valid competing family. One half of the two-dimensional identity also gives a valid state at any label.",
+      "quantifiers": "Every family indexed by the three labels is allowed when each indexed matrix satisfies the two density-matrix conditions.",
+      "scope_and_credit": "Section Twelve, question three says qubits. The authors’ unrestricted objective and footnote five on mixed two-copy competitors support the density-matrix scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are permitted. The identity in the sum condition has the joint dimension even at the single-copy boundary.",
+      "clause": "joint-povm",
+      "conclusion": "Effect at a given label corresponds to the guess with that label. The optimization admits every joint measurement with these conditions.",
+      "definitions": "A valid measurement is a family of positive semidefinite effects whose matrix sum is the identity of the full joint space.",
+      "dependencies": "The matrix identity and finite sum implement the completeness condition in the same joint basis used for the tensor-power states.",
+      "hypotheses": "The effects act on the joint complex space of the relevant copy count and are constrained by positivity and completeness.",
+      "nonvacuity": "One third of the joint identity at each outcome is a valid three-outcome measurement for every positive copy count.",
+      "quantifiers": "The trine measurement and each competing measurement have one effect for each of the three outcome labels.",
+      "scope_and_credit": "The joint measurement and correct-guess rule are the ones defined in Section Two and depicted in Figure One of the source paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect contributes zero. The factor of one third remains the same at all positive copy counts.",
+      "clause": "equal-prior-score",
+      "conclusion": "The Lean success function represents the probability score inside the paper’s maximum. The final comparison handles optimization.",
+      "definitions": "The success score is the sum of the traces of repeated-state and matching-effect products divided by three.",
+      "dependencies": "The product trace of two Hermitian matrices is real by conjugation and cyclicity. Taking its real part gives the trace score on the valid domain.",
+      "hypotheses": "The physical score is evaluated for density matrices and effects of a valid measurement with equal prior probabilities.",
+      "nonvacuity": "A measurement with equal identity effects yields success probability one third for every valid competing family.",
+      "quantifiers": "The sum takes one correct-guess term for each label. For a fixed state family the paper maximizes this score over valid joint measurements.",
+      "scope_and_credit": "Section Two, Definition One and Equation Two give the score for general ensemble size. The frozen target takes that size to be three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are allowed. The statement includes comparison with the trine itself and continues to hold as the same question at the one-copy boundary.",
+      "clause": "trine-maximality",
+      "conclusion": "Every competing score is at most the trine witness score. This expresses that the optimized score of each triple is at most the optimized trine score.",
+      "definitions": "The discriminability of a family is the maximum success score over the measurement set. The trine witness is a maximizing measurement when the stated domination holds.",
+      "dependencies": "A maximizing trine measurement witnesses the paper inequality. Conversely, the witnessing score bounds every competing maximum and is itself admissible for the trine.",
+      "hypotheses": "The witness is a valid measurement. The universally compared families and their measurements must satisfy the stated density-matrix and measurement hypotheses.",
+      "nonvacuity": "The measurement domain is nonempty, closed and bounded in finite dimension because each effect is bounded by the identity. Continuity ensures a maximizer exists.",
+      "quantifiers": "For each positive copy count there is a valid trine measurement chosen before every competitor triple and every valid competing measurement.",
+      "scope_and_credit": "The claim is the six authors’ question three in Section Twelve. Theorem Five point Four and Hyunho Cha’s extension address the two-copy case. The separate state-design question uses a different family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94055b92063b428fb313a600223f57c3119b4b855e8d2903dfa197a8c3662022",
+  "repository": "lean4human/L4H-20261211-215950-EB99-TrineQubitStatesMaximizeMulticopyDiscriminability",
+  "reviewer_operation": "site-review-3U7NmTyXYhwEiWh1qnq3yOebQUuDOJLPXYjMAoCPbdk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen excerpts cover the three-label trine, the unrestricted density-matrix competitors, every positive copy count, the joint measurement constraints, equal priors and the optimization direction. These ingredients preserve Section Two, Definitions One through Three and the independent third question in Section Twelve. For each copy count, the compact joint measurement domain converts optimized discriminability to the existence of an attaining trine measurement that dominates every competitor. The two-copy results and the neighboring questions leave the scope of this universal proposition intact.",
+  "source_digest": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b",
+  "target_id": "proposition"
+}

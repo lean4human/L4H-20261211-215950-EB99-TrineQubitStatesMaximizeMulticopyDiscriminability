@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\tau=(\\tau_0,\\tau_1,\\tau_2)$ be the trine ensemble. The Bloch vectors of these three pure qubit states form an equilateral triangle on a great circle of the Bloch sphere. In the computational basis one can take\n\n$$\\omega=\\frac{-1+i\\sqrt{3}}{2},\\qquad\n\\lvert\\psi_j\\rangle=\\frac{\\lvert 0\\rangle+\\omega^j\\lvert 1\\rangle}{\\sqrt{2}},\\qquad\n\\tau_j=\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert,\\qquad j=0,1,2.$$",
+      "id": "trine-ensemble",
+      "lean_fragment": "let phase : ℂ := ((-1 : ℂ) + (Real.sqrt 3 : ℂ) * Complex.I) / 2\n  let trine : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ := fun j =>\n    let vector : Fin 2 → ℂ := ![1, phase ^ j.val]\n    (1 / 2 : ℝ) • Matrix.vecMulVec vector (star vector)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each label has prior probability $1/3$. Given label $j$, the receiver gets $k\\ge 1$ identical copies of $\\rho_j$, so the received state is $\\rho_j^{\\otimes k}$. A qubit density matrix is a complex $2\\times 2$ positive semidefinite matrix of trace one.",
+      "id": "positive-copies-and-tensor-space",
+      "lean_fragment": "∀ k : ℕ, 0 < k →\n    let JointMatrix := Matrix (Fin (2 ^ k)) (Fin (2 ^ k)) ℂ\n    let tensorPower : Matrix (Fin 2) (Fin 2) ℂ → JointMatrix :=\n      fun state row column =>\n        (Finset.univ : Finset (Fin k)).prod fun t =>\n          state (finFunctionFinEquiv.symm row t) (finFunctionFinEquiv.symm column t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each label has prior probability $1/3$. Given label $j$, the receiver gets $k\\ge 1$ identical copies of $\\rho_j$, so the received state is $\\rho_j^{\\otimes k}$. A qubit density matrix is a complex $2\\times 2$ positive semidefinite matrix of trace one.",
+      "id": "competing-density-matrices",
+      "lean_fragment": "∀ states : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ,\n        (∀ j : Fin 3, Matrix.PosSemidef (states j) ∧ Matrix.trace (states j) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint positive operator valued measure has three effects $M_j$ acting on $(\\mathbb C^2)^{\\otimes k}$, with $M_j\\succeq 0$ for each $j$ and $\\sum_{j=0}^{2} M_j=I$, where $I$ is the identity on that space. Outcome $j$ guesses label $j$.",
+      "id": "joint-povm",
+      "lean_fragment": "let isPOVM : (Fin 3 → JointMatrix) → Prop := fun measurement =>\n      (∀ j : Fin 3, Matrix.PosSemidef (measurement j)) ∧ Finset.univ.sum measurement = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a triple $\\rho=(\\rho_0,\\rho_1,\\rho_2)$ of qubit states, its $k$-copy discriminability is\n\n$$\\operatorname{Discr}_k(\\rho)=\\max_{(M_0,M_1,M_2)}\n\\frac{1}{3}\\sum_{j=0}^2\\operatorname{Tr}\\!\\bigl(\\rho_j^{\\otimes k} M_j\\bigr).$$",
+      "id": "equal-prior-score",
+      "lean_fragment": "let success :\n        (Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) → (Fin 3 → JointMatrix) → ℝ :=\n      fun states measurement =>\n        (Finset.univ.sum fun j : Fin 3 =>\n          (Matrix.trace (tensorPower (states j) * measurement j)).re) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum ranges over all joint measurements specified below. Is it true that for every positive integer $k$ and every triple $\\rho$ of qubit density matrices, allowing both pure and mixed states, the following inequality holds?\n\n$$\\operatorname{Discr}_k(\\rho)\\le \\operatorname{Discr}_k(\\tau)$$",
+      "id": "trine-maximality",
+      "lean_fragment": "∃ trineMeasurement : Fin 3 → JointMatrix, isPOVM trineMeasurement ∧\n      ∀ states : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ,\n        (∀ j : Fin 3, Matrix.PosSemidef (states j) ∧ Matrix.trace (states j) = 1) →\n        ∀ measurement : Fin 3 → JointMatrix, isPOVM measurement →\n          success states measurement ≤ success trine trineMeasurement",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses trine optimality as the existence, for each positive copy count, of a joint measurement on the trine that matches or exceeds every competing success probability. Competitors range over all triples of qubit density matrices, including mixed states.",
+      "credit": "Maria Kvashchuk, Polina Chernyshova, Lucas E. A. Porto, Ties-A. Ohst, Lucas B. Vieira and Marco Túlio Quintino posed the question and proved the two-copy result among pure states. Their paper credits Hyunho Cha with the two-copy extension to all qubit states, including mixed states.",
+      "motivation": "When three equally likely qubit states encode a label, giving the receiver more copies can change which state family is easiest to distinguish. The authors ask whether the same trine stays optimal for every positive copy count.",
+      "statement": "Let $\\tau=(\\tau_0,\\tau_1,\\tau_2)$ be the trine ensemble. The Bloch vectors of these three pure qubit states form an equilateral triangle on a great circle of the Bloch sphere. In the computational basis one can take\n\n$$\\omega=\\frac{-1+i\\sqrt{3}}{2},\\qquad\n\\lvert\\psi_j\\rangle=\\frac{\\lvert 0\\rangle+\\omega^j\\lvert 1\\rangle}{\\sqrt{2}},\\qquad\n\\tau_j=\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert,\\qquad j=0,1,2.$$\n\nFor a triple $\\rho=(\\rho_0,\\rho_1,\\rho_2)$ of qubit states, its $k$-copy discriminability is\n\n$$\\operatorname{Discr}_k(\\rho)=\\max_{(M_0,M_1,M_2)}\n\\frac{1}{3}\\sum_{j=0}^2\\operatorname{Tr}\\!\\bigl(\\rho_j^{\\otimes k} M_j\\bigr).$$\n\nThe maximum ranges over all joint measurements specified below. Is it true that for every positive integer $k$ and every triple $\\rho$ of qubit density matrices, allowing both pure and mixed states, the following inequality holds?\n\n$$\\operatorname{Discr}_k(\\rho)\\le \\operatorname{Discr}_k(\\tau)$$",
+      "title": "Do trine states maximize multicopy discriminability among triples of qubit states?"
+    },
+    "zh": {
+      "contribution": "形式化命题要求对每个正副本数，正三角形态组都有一个联合测量，其成功概率至少与任何竞争态组及其联合测量一样高。竞争范围涵盖所有量子比特三态组，包括混合态。",
+      "credit": "Maria Kvashchuk、Polina Chernyshova、Lucas E. A. Porto、Ties-A. Ohst、Lucas B. Vieira 和 Marco Túlio Quintino 提出原问题，并证明两副本时的纯态结论。论文将两副本下允许混合态的推广归功于 Hyunho Cha。",
+      "motivation": "三个等先验的量子比特态用来编码标签时，副本数会影响哪些态组最容易区分。原作者询问，同一个正三角形态组是否在每个正副本数下都能达到最佳判别成功概率。",
+      "statement": "设 $\\tau=(\\tau_0,\\tau_1,\\tau_2)$ 为正三角形态组。这三个纯量子比特态的布洛赫向量位于布洛赫球的同一大圆上，构成一个正三角形。在计算基中可取\n\n$$\\omega=\\frac{-1+i\\sqrt{3}}{2},\\qquad\n\\lvert\\psi_j\\rangle=\\frac{\\lvert 0\\rangle+\\omega^j\\lvert 1\\rangle}{\\sqrt{2}},\\qquad\n\\tau_j=\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert,\\qquad j=0,1,2.$$\n\n量子比特态组 $\\rho=(\\rho_0,\\rho_1,\\rho_2)$ 的 $k$ 副本可区分度定义为\n\n$$\\operatorname{Discr}_k(\\rho)=\\max_{(M_0,M_1,M_2)}\n\\frac{1}{3}\\sum_{j=0}^2\\operatorname{Tr}\\!\\bigl(\\rho_j^{\\otimes k} M_j\\bigr).$$\n\n最大值遍历下述所有联合测量。对每个正整数 $k$ 和每组三个量子比特密度矩阵 $\\rho$，其中允许纯态和混合态，以下不等式是否成立？\n\n$$\\operatorname{Discr}_k(\\rho)\\le \\operatorname{Discr}_k(\\tau)$$",
+      "title": "区分三种量子比特态时，正三角形态组是否对任意副本数都最优？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215950-EB99-TrineQubitStatesMaximizeMulticopyDiscriminability",
+  "review_scope": {
+    "boundary_cases": "One copy is included and covered by the single-copy framework in Section Four. Zero copies are excluded. The two-copy case is treated by Theorem Five point Four and the extension credited in footnote five.",
+    "correspondence": {
+      "conclusion": "At every positive count, the optimum over measurements for any competing triple is bounded by the corresponding trine optimum.",
+      "correspondence": "A maximum over joint measurements is attained on the compact measurement set for each fixed ensemble. The equality with the overall optimum in Definition Three is equivalent to the one-sided comparison because the trine is an admissible triple.",
+      "definitions": "Section Two, Definitions One through Three, supply equal-prior discriminability and its optimization over quantum states. Section Five, subsection one and Figure Two identify the trine up to a common unitary change of basis.",
+      "hypotheses": "The competition uses three complex qubit density matrices with equal priors, independently of whether the states are pure or mixed, and a three-outcome measurement on all identical copies jointly.",
+      "reviewer": "site-review-3U7NmTyXYhwEiWh1qnq3yOebQUuDOJLPXYjMAoCPbdk",
+      "scope": "This is the third question and uses the general quantum optimization. The second question concerns pure real qubits with varying family size. The fourth concerns a minimal weighted state design with an added maximally mixed state.",
+      "source_statement": "Section Twelve, question three, on page twenty-one of version three asks whether the regular triangle is the most discriminable set of three qubits for every positive number of identical copies."
+    },
+    "dependencies": "The source definitions give the state, measurement and score conventions. Finite matrix indexing, cyclicity of trace and compactness account for the mathematical reformulation. The frozen Lean file imports Mathlib.",
+    "domains": "The state matrices have complex entries and qubit dimension two. All three measurement effects act on the full tensor-power space, with its dimension given by two raised to the positive copy count.",
+    "nonvacuity": "The trine consists of normalized pure states. The three equal fractions of the identity form a measurement, and a continuous score attains its maximum over the nonempty compact set of admissible measurements.",
+    "preparer": "site-publication-965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
+    "reviewer": "site-review-3U7NmTyXYhwEiWh1qnq3yOebQUuDOJLPXYjMAoCPbdk",
+    "source_sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b",
+    "target_digest": "478c14513ff765bc5e3ba6b5480ee50d62ce5e0b46adf9b9ceb2ee9f171827e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maria Kvashchuk",
+      "Polina Chernyshova",
+      "Lucas E. A. Porto",
+      "Ties-A. Ohst",
+      "Lucas B. Vieira",
+      "Marco Túlio Quintino"
+    ],
+    "locator": "Section Twelve, question three, page twenty-one. Definitions One through Three in Section Two, page three. The trine is specified in Section Five, subsection one, and Figure Two, page nine.",
+    "path": "README.md",
+    "prior_credit": "The six paper authors posed the general question and proved optimality among pure qubit triples for two copies. Footnote five credits Hyunho Cha with extending the two-copy theorem to all qubit triples, including mixed states.",
+    "revision": "965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
+    "sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b"
+  },
+  "source_digest": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b",
+  "sources": {
+    "README.md": {
+      "sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let phase : ℂ := ((-1 : ℂ) + (Real.sqrt 3 : ℂ) * Complex.I) / 2\n  let trine : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ := fun j =>\n    let vector : Fin 2 → ℂ := ![1, phase ^ j.val]\n    (1 / 2 : ℝ) • Matrix.vecMulVec vector (star vector)\n  ∀ k : ℕ, 0 < k →\n    let JointMatrix := Matrix (Fin (2 ^ k)) (Fin (2 ^ k)) ℂ\n    let tensorPower : Matrix (Fin 2) (Fin 2) ℂ → JointMatrix :=\n      fun state row column =>\n        (Finset.univ : Finset (Fin k)).prod fun t =>\n          state (finFunctionFinEquiv.symm row t) (finFunctionFinEquiv.symm column t)\n    let isPOVM : (Fin 3 → JointMatrix) → Prop := fun measurement =>\n      (∀ j : Fin 3, Matrix.PosSemidef (measurement j)) ∧ Finset.univ.sum measurement = 1\n    let success :\n        (Fin 3 → Matrix (Fin 2) (Fin 2) ℂ) → (Fin 3 → JointMatrix) → ℝ :=\n      fun states measurement =>\n        (Finset.univ.sum fun j : Fin 3 =>\n          (Matrix.trace (tensorPower (states j) * measurement j)).re) / 3\n    ∃ trineMeasurement : Fin 3 → JointMatrix, isPOVM trineMeasurement ∧\n      ∀ states : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ,\n        (∀ j : Fin 3, Matrix.PosSemidef (states j) ∧ Matrix.trace (states j) = 1) →\n        ∀ measurement : Fin 3 → JointMatrix, isPOVM measurement →\n          success states measurement ≤ success trine trineMeasurement\n",
+    "state": "preparing",
+    "target_digest": "478c14513ff765bc5e3ba6b5480ee50d62ce5e0b46adf9b9ceb2ee9f171827e2"
+  },
+  "target_id": "proposition"
+}
