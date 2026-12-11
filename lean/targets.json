@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215950-EB99-TrineQubitStatesMaximizeMulticopyDiscriminability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\tau=(\\tau_0,\\tau_1,\\tau_2)$ be the trine ensemble. The Bloch vectors of these three pure qubit states form an equilateral triangle on a great circle of the Bloch sphere. In the computational basis one can take\n\n$$\\omega=\\frac{-1+i\\sqrt{3}}{2},\\qquad\n\\lvert\\psi_j\\rangle=\\frac{\\lvert 0\\rangle+\\omega^j\\lvert 1\\rangle}{\\sqrt{2}},\\qquad\n\\tau_j=\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert,\\qquad j=0,1,2.$$\n\nFor a triple $\\rho=(\\rho_0,\\rho_1,\\rho_2)$ of qubit states, its $k$-copy discriminability is\n\n$$\\operatorname{Discr}_k(\\rho)=\\max_{(M_0,M_1,M_2)}\n\\frac{1}{3}\\sum_{j=0}^2\\operatorname{Tr}\\!\\bigl(\\rho_j^{\\otimes k} M_j\\bigr).$$\n\nThe maximum ranges over all joint measurements specified below. Is it true that for every positive integer $k$ and every triple $\\rho$ of qubit density matrices, allowing both pure and mixed states, the following inequality holds?\n\n$$\\operatorname{Discr}_k(\\rho)\\le \\operatorname{Discr}_k(\\tau)$$",
+          "title": "Do trine states maximize multicopy discriminability among triples of qubit states?",
+          "value": "Decide whether a fixed trine ensemble of three equally likely pure qubit states attains the largest minimum-error discrimination success probability among all triples of qubit states for every positive number of identical copies, with arbitrary joint measurements."
+        },
+        "zh": {
+          "statement": "设 $\\tau=(\\tau_0,\\tau_1,\\tau_2)$ 为正三角形态组。这三个纯量子比特态的布洛赫向量位于布洛赫球的同一大圆上，构成一个正三角形。在计算基中可取\n\n$$\\omega=\\frac{-1+i\\sqrt{3}}{2},\\qquad\n\\lvert\\psi_j\\rangle=\\frac{\\lvert 0\\rangle+\\omega^j\\lvert 1\\rangle}{\\sqrt{2}},\\qquad\n\\tau_j=\\lvert\\psi_j\\rangle\\langle\\psi_j\\rvert,\\qquad j=0,1,2.$$\n\n量子比特态组 $\\rho=(\\rho_0,\\rho_1,\\rho_2)$ 的 $k$ 副本可区分度定义为\n\n$$\\operatorname{Discr}_k(\\rho)=\\max_{(M_0,M_1,M_2)}\n\\frac{1}{3}\\sum_{j=0}^2\\operatorname{Tr}\\!\\bigl(\\rho_j^{\\otimes k} M_j\\bigr).$$\n\n最大值遍历下述所有联合测量。对每个正整数 $k$ 和每组三个量子比特密度矩阵 $\\rho$，其中允许纯态和混合态，以下不等式是否成立？\n\n$$\\operatorname{Discr}_k(\\rho)\\le \\operatorname{Discr}_k(\\tau)$$",
+          "title": "区分三种量子比特态时，正三角形态组是否对任意副本数都最优？",
+          "value": "判定对任意正副本数，在三个标签等概率并允许任意联合测量时，固定的三个纯量子比特正三角形态是否在包含混合态的所有量子比特三态组中达到最小错误判别的最高成功概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maria Kvashchuk",
+          "Polina Chernyshova",
+          "Lucas E. A. Porto",
+          "Ties-A. Ohst",
+          "Lucas B. Vieira",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "Section Twelve, question three, page twenty-one. Definitions One through Three in Section Two, page three. The trine is specified in Section Five, subsection one, and Figure Two, page nine.",
+        "path": "README.md",
+        "prior_credit": "The six paper authors posed the general question and proved optimality among pure qubit triples for two copies. Footnote five credits Hyunho Cha with extending the two-copy theorem to all qubit triples, including mixed states.",
+        "revision": "965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
+        "sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b"
+      },
+      "state": "preparing",
+      "target_digest": "478c14513ff765bc5e3ba6b5480ee50d62ce5e0b46adf9b9ceb2ee9f171827e2"
+    }
+  }
 }
