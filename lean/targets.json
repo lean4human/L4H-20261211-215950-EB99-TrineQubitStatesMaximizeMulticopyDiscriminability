@@ -24,6 +24,30 @@
           "value": "判定对任意正副本数，在三个标签等概率并允许任意联合测量时，固定的三个纯量子比特正三角形态是否在包含混合态的所有量子比特三态组中达到最小错误判别的最高成功概率。"
         }
       },
+      "review": {
+        "boundary_cases": "One copy is included and covered by the single-copy framework in Section Four. Zero copies are excluded. The two-copy case is treated by Theorem Five point Four and the extension credited in footnote five.",
+        "correspondence": {
+          "conclusion": "At every positive count, the optimum over measurements for any competing triple is bounded by the corresponding trine optimum.",
+          "correspondence": "A maximum over joint measurements is attained on the compact measurement set for each fixed ensemble. The equality with the overall optimum in Definition Three is equivalent to the one-sided comparison because the trine is an admissible triple.",
+          "definitions": "Section Two, Definitions One through Three, supply equal-prior discriminability and its optimization over quantum states. Section Five, subsection one and Figure Two identify the trine up to a common unitary change of basis.",
+          "hypotheses": "The competition uses three complex qubit density matrices with equal priors, independently of whether the states are pure or mixed, and a three-outcome measurement on all identical copies jointly.",
+          "reviewer": "site-review-3U7NmTyXYhwEiWh1qnq3yOebQUuDOJLPXYjMAoCPbdk",
+          "scope": "This is the third question and uses the general quantum optimization. The second question concerns pure real qubits with varying family size. The fourth concerns a minimal weighted state design with an added maximally mixed state.",
+          "source_statement": "Section Twelve, question three, on page twenty-one of version three asks whether the regular triangle is the most discriminable set of three qubits for every positive number of identical copies."
+        },
+        "dependencies": "The source definitions give the state, measurement and score conventions. Finite matrix indexing, cyclicity of trace and compactness account for the mathematical reformulation. The frozen Lean file imports Mathlib.",
+        "domains": "The state matrices have complex entries and qubit dimension two. All three measurement effects act on the full tensor-power space, with its dimension given by two raised to the positive copy count.",
+        "evidence": {
+          "audit_sha256": "b73c750334b926605692bacc2c3db28008c20d9f7a507fed70991e3811cade46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94055b92063b428fb313a600223f57c3119b4b855e8d2903dfa197a8c3662022"
+        },
+        "nonvacuity": "The trine consists of normalized pure states. The three equal fractions of the identity form a measurement, and a continuous score attains its maximum over the nonempty compact set of admissible measurements.",
+        "preparer": "site-publication-965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
+        "reviewer": "site-review-3U7NmTyXYhwEiWh1qnq3yOebQUuDOJLPXYjMAoCPbdk",
+        "source_sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b",
+        "target_digest": "478c14513ff765bc5e3ba6b5480ee50d62ce5e0b46adf9b9ceb2ee9f171827e2"
+      },
       "source": {
         "authors": [
           "Maria Kvashchuk",
@@ -39,7 +63,7 @@
         "revision": "965f30a3bed7da92b0988fcaa936d1c8fdfadbfa",
         "sha256": "6288f307209c95ff01c37f705e6ea4b3396f41128373f1844427e3d81f32ae5b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "478c14513ff765bc5e3ba6b5480ee50d62ce5e0b46adf9b9ceb2ee9f171827e2"
     }
   }
