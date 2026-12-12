@@ -1,5 +1,6 @@
 import Mathlib
 
+open scoped ComplexOrder in
 def wishpool_target_prop : Prop :=
   let phase : ℂ := ((-1 : ℂ) + (Real.sqrt 3 : ℂ) * Complex.I) / 2
   let trine : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ := fun j =>
