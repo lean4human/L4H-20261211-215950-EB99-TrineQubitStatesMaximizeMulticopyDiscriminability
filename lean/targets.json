@@ -24,6 +24,30 @@
           "value": "判定对任意正副本数，在三个标签等概率并允许任意联合测量时，固定的三个纯量子比特正三角形态是否在包含混合态的所有量子比特三态组中达到最小错误判别的最高成功概率。"
         }
       },
+      "review": {
+        "boundary_cases": "One copy is included and zero copies are excluded. Measurement effects may be zero, and candidate density matrices may be pure or singular. Equality includes the trine compared against itself at its optimum.",
+        "correspondence": {
+          "conclusion": "For each positive copy count the trine attains at least the best success probability of every competing triple. Ties are allowed.",
+          "correspondence": "Finite-dimensional joint measurements form a nonempty compact set and the success functional is continuous. Therefore the trine has a maximizing measurement. The manuscript inequality and the existence of a trine measurement that bounds every competing measurement imply each other.",
+          "definitions": "Section Two defines density matrices, positive operator valued measurements, and discriminability as maximal uniform success. Section Five and Figure Two specify the trine geometrically, and the manuscript gives one explicit choice in the computational basis.",
+          "hypotheses": "The copy count is a positive natural number, all three labels have equal prior probability, each preparation is a complex qubit density matrix, and measurement is arbitrary on the joint tensor space.",
+          "reviewer": "site-review-omnDIs-zPNn7y4Eg9Bu4KiiQJryT8t7xFvIJOvJkFJg",
+          "scope": "The frozen statement covers all positive copy counts and both pure and mixed competitors. The paper also poses a pure complex subquestion in Section Eight. The two-copy literature and the design question concern their respective narrower or distinct claims.",
+          "source_statement": "Section Twelve, question three on page twenty-one asks whether the regular triangle is maximally discriminable for two-dimensional states and three labels at every copy count."
+        },
+        "dependencies": "The target imports Mathlib, uses its scoped complex order for positive semidefiniteness and its finite function index equivalence for tensor coordinates. It requires no theorem from TrureTuring.",
+        "domains": "Preparations and guesses have three labels. Single states act on a complex two-dimensional space. Joint states and effects act on a complex space with dimension two raised to the copy count.",
+        "evidence": {
+          "audit_sha256": "845cccf4f31d84036849ac193fae1a33c3a29c464e921e85219316ada7549b05",
+          "owner_pull_request": 2,
+          "proposal_sha256": "6007b12fa5cf1e6bfcadf047c32890116a45b7a85090a98c924522a833c70063"
+        },
+        "nonvacuity": "The trine consists of normalized rank-one projectors and hence is feasible. A measurement assigning identity to one label and zero to the other labels is feasible. The maximum over joint measurements is attained by compactness and continuity.",
+        "preparer": "site-publication-07139abc0edc913e9c7ff9f7378c8c32425e73c5",
+        "reviewer": "site-review-omnDIs-zPNn7y4Eg9Bu4KiiQJryT8t7xFvIJOvJkFJg",
+        "source_sha256": "da58fe76061ba909a364199a0014f7500c7e81c75f3b4daf63cd3759e22de241",
+        "target_digest": "145ae3cb1c5c27cfa2f3688d1f61a02e451acf1c253700b4d3406b18982bff32"
+      },
       "source": {
         "authors": [
           "Maria Kvashchuk",
@@ -39,7 +63,7 @@
         "revision": "07139abc0edc913e9c7ff9f7378c8c32425e73c5",
         "sha256": "da58fe76061ba909a364199a0014f7500c7e81c75f3b4daf63cd3759e22de241"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "145ae3cb1c5c27cfa2f3688d1f61a02e451acf1c253700b4d3406b18982bff32"
     }
   }
