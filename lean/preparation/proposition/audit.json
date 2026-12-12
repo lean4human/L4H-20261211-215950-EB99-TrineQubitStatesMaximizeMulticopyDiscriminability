@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At label zero the phase power is one. The other two powers are conjugate and all three associated projectors are distinct.",
+      "clause": "trine-ensemble",
+      "conclusion": "The projectors give the equatorial trine. A single Bloch sphere rotation carries it to the triangle in the plane shown in Figure Two and preserves joint discrimination by unitary conjugation.",
+      "definitions": "The phase is a primitive cube root of unity. The pointwise conjugate in the outer product and the factor of one half give exactly the normalized projectors of the manuscript.",
+      "dependencies": "The outer product is formed from the vector and its pointwise conjugate. Real scalar multiplication applies the squared normalization of the ket to the density matrix.",
+      "hypotheses": "The computational basis is orthonormal. The three powers of the unit phase give normalized vectors after the displayed division by the square root of two.",
+      "nonvacuity": "Each projector has trace one and is positive semidefinite by the outer-product construction, so the designated triple is admissible.",
+      "quantifiers": "The phase is fixed, and all three labels are represented by the natural values of the elements of the three-element index type.",
+      "scope_and_credit": "The geometric ensemble comes from Section Five, subsection one, and Figure Two of the six authors' paper. The computational-basis formula fixes a unitarily equivalent representative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One copy gives the original state up to basis indexing. Zero copies are excluded explicitly by the guard on the natural-number binder.",
+      "clause": "positive-copies-and-tensor-space",
+      "conclusion": "The constructed joint matrix is the received state in the paper's first definition and its ambient dimension is the dimension of the full tensor product.",
+      "definitions": "The finite function index equivalence turns joint row and column labels into strings of qubit basis indices. The product across copy positions yields the matrix entries of the tensor power.",
+      "dependencies": "Mathlib's finite function equivalence indexes the tensor-product basis, and the finite product runs over all copy positions.",
+      "hypotheses": "Given a label, every tensor factor uses the same density matrix. The index strings allow arbitrary joint operators on the entire tensor space.",
+      "nonvacuity": "For every allowed count the space has positive finite dimension, and the tensor power of a density matrix is again a density matrix.",
+      "quantifiers": "The natural-number copy count is universally quantified outside every measurement and state binder and is assumed strictly positive.",
+      "scope_and_credit": "The identical-copy setting and joint space come from Section Two, Definition One and Figure One. The quantifier over positive copies comes from question three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-one projectors remain admissible alongside full-rank mixed states. Singular density matrices are included by semidefiniteness.",
+      "clause": "competing-density-matrices",
+      "conclusion": "The quantified domain is the full qubit-state domain of Definition Two specialized to three labels, including triples containing mixed states.",
+      "definitions": "A complex two by two positive semidefinite matrix of trace one is the density matrix of a qubit in the source model.",
+      "dependencies": "Matrix trace and positive semidefiniteness are the standard Mathlib matrix notions. The complex order is enabled at the target declaration.",
+      "hypotheses": "The constraint permits every rank and imposes no purity, reality, mutual orthogonality, or symmetry condition on the competitors.",
+      "nonvacuity": "The trine projectors and the maximally mixed qubit state furnish feasible choices of preparations, so the universal comparison has admissible inputs.",
+      "quantifiers": "The state family is arbitrary on the three labels, and positive semidefiniteness and trace one are required separately at every label.",
+      "scope_and_credit": "Section Two uses all density states in Definition Two. Question three uses qubits without a purity restriction, while Section Eight separately asks its pure version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are allowed. The lower bound on the copy count leaves one copy admissible with effects acting on the qubit itself.",
+      "clause": "joint-povm",
+      "conclusion": "These are precisely the three-outcome measurements over which the manuscript and the first definition of the paper take the maximum.",
+      "definitions": "The joint effects are positive semidefinite matrices on the tensor space whose sum is the identity matrix. The outcome index gives the guessed preparation label.",
+      "dependencies": "Mathlib's matrix identity supplies the normalization, its finite sum adds the effects, and its positive semidefinite predicate uses the scoped complex order.",
+      "hypotheses": "The measurement condition allows all joint measurements whose effects obey positivity and completeness, including effects that correlate copies.",
+      "nonvacuity": "The family with one identity effect and two zero effects is a measurement. Completeness and semidefiniteness bound each effect above by the identity.",
+      "quantifiers": "There is one effect for each of the three guess labels. Positive semidefiniteness is universal over the labels and completeness constrains the whole family.",
+      "scope_and_credit": "Section Two and Figure One give positivity, completeness, and outcome guessing. The three labels specialize their arbitrary finite number of outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one copy the same trace expression gives ordinary minimum-error discrimination. Zero effects contribute zero, and repeated preparations still have separately counted labels.",
+      "clause": "equal-prior-score",
+      "conclusion": "The real part leaves the trace value intact because both factors are Hermitian and trace is cyclic. The resulting real number equals the displayed success score before maximizing.",
+      "definitions": "The score is the uniform average of traces of the joint density matrix times the effect for the matching label.",
+      "dependencies": "The expression uses the finite sum, matrix multiplication, matrix trace and complex real part with the same label on each state and effect.",
+      "hypotheses": "Every label has probability one third. Tensor powers encode identical copies, and the measurement condition makes each trace a Born probability.",
+      "nonvacuity": "Always guessing one label gives score one third for any feasible preparation triple. Feasible states and effects give scores between zero and one.",
+      "quantifiers": "The finite sum runs over the same three labels for preparations and guesses. The surrounding clause handles maximization over all feasible measurements.",
+      "scope_and_credit": "Section Two, Definition One, equation two, gives this trace average and the measurement maximization, with Definition Two varying the preparations too.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict inequality allows ties. The quantifier starts with a positive copy count and includes both one copy and the two-copy cases already covered in the literature.",
+      "clause": "trine-maximality",
+      "conclusion": "The inequality places competitor success on the left. Taking the competing maximum and then bounding the trine witness by its maximum gives the manuscript inequality, and a trine maximizer supplies the converse.",
+      "definitions": "Discriminability maximizes the uniform success over joint measurements. The trine witness represents an attainable value of that same score.",
+      "dependencies": "The equivalence with the manuscript maximum uses finite-dimensional compactness and continuity. The Lean target encodes attainment directly through an existential measurement.",
+      "hypotheses": "The target requires density matrices for the competitor and complete positive measurements for both the competitor and the trine. The fixed trine projectors satisfy the density-state conditions.",
+      "nonvacuity": "The nonempty measurement set is closed by positivity and the affine completeness equation and bounded because each effect is below the identity. Continuity of the trace score gives a trine maximizer.",
+      "quantifiers": "For every positive copy count there must be a single feasible trine measurement that bounds the score for all competing state families and all feasible competing measurements.",
+      "scope_and_credit": "The full assertion is question three in Section Twelve. The proof in Theorem Five dot Four and Cha's two-copy extension concern that one copy count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6007b12fa5cf1e6bfcadf047c32890116a45b7a85090a98c924522a833c70063",
+  "repository": "lean4human/L4H-20261211-215950-EB99-TrineQubitStatesMaximizeMulticopyDiscriminability",
+  "reviewer_operation": "site-review-omnDIs-zPNn7y4Eg9Bu4KiiQJryT8t7xFvIJOvJkFJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question three in Section Twelve fixes three labels in complex dimension two and asks for optimality at every positive copy count. Definitions One through Three provide the density-state domain, the joint measurements, the uniform trace score and its maximization. The anchors cover the trine, tensor copies, allowable competitors, measurements, score and final comparison. Compactness of the joint measurement set justifies the attained trine measurement formulation. The pure-state conjecture in Section Eight and the two-copy background do not restrict the scope of question three.",
+  "source_digest": "da58fe76061ba909a364199a0014f7500c7e81c75f3b4daf63cd3759e22de241",
+  "target_id": "proposition"
+}
